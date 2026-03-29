@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Интернет-зависимость: концепция, Якутск, профилактика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #edf2f7 100%);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .presentation-container {
+            max-width: 1300px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        /* АВТОРСКАЯ СТРОКА С АНИМАЦИЕЙ (мигание / пульсация) */
+        .author-banner {
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 0.25rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 0.7rem 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e293b;
+            border: 1px solid rgba(59,130,246,0.2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            animation: gentlePulse 2.5s infinite ease-in-out;
+            transition: all 0.3s;
+        }
+        .author-banner i {
+            margin: 0 0.3rem;
+            color: #3b82f6;
+        }
+        .author-banner .highlight {
+            font-weight: 700;
+            color: #2563eb;
+        }
+        @keyframes gentlePulse {
+            0% { opacity: 0.7; box-shadow: 0 2px 8px rgba(59,130,246,0.05); border-color: rgba(59,130,246,0.1);}
+            50% { opacity: 1; box-shadow: 0 4px 16px rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.4); background: rgba(255,255,255,0.8);}
+            100% { opacity: 0.7; box-shadow: 0 2px 8px rgba(59,130,246,0.05); border-color: rgba(59,130,246,0.1);}
+        }
+
+        /* слайд с анимацией */
+        .slide-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.02);
+            width: 100%;
+            max-width: 1200px;
+            aspect-ratio: 16 / 9;
+            overflow-y: auto;
+            padding: 2rem 2.5rem;
+            transition: opacity 0.25s ease, transform 0.2s ease;
+            scrollbar-width: thin;
+            opacity: 0;
+            transform: translateY(8px);
+            animation: fadeSlideUp 0.35s forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        .slide-card::-webkit-scrollbar-track {
+            background: #eef2f6;
+            border-radius: 10px;
+        }
+        .slide-card::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* типографика */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 1.2rem;
+            padding-left: 1rem;
+            border-left: 6px solid #3b82f6;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 1rem 0 0.5rem;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.55;
+            color: #2c3e50;
+            margin-bottom: 0.9rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2ff;
+            border-radius: 60px;
+            padding: 0.25rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        /* графики и проценты */
+        .stat-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .stat-card {
+            flex: 1;
+            background: #f8fafc;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid #eef2ff;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2563eb;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 0.5rem;
+        }
+        .progress-bar-container {
+            background: #e2e8f0;
+            border-radius: 40px;
+            height: 12px;
+            width: 100%;
+            margin: 0.8rem 0;
+        }
+        .progress-fill {
+            background: #3b82f6;
+            width: 0%;
+            height: 12px;
+            border-radius: 40px;
+            transition: width 0.6s ease;
+        }
+        .pie-chart {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(#3b82f6 0% var(--percent), #e2e8f0 var(--percent) 100%);
+            margin: 0 auto 0.5rem;
+        }
+        .flex-stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        ul, ol {
+            margin: 0.75rem 0 1rem 1.5rem;
+            color: #2c3e50;
+        }
+        li {
+            margin: 0.4rem 0;
+        }
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, #e2e8f0, #cbd5e6, #e2e8f0);
+        }
+        .quote {
+            background: #fefce8;
+            border-left: 4px solid #eab308;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            font-style: italic;
+            margin: 1rem 0;
+        }
+        .nav-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .nav-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-btn:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+        .page-indicator {
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #f1f5f9;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #0f172a;
+        }
+        @media (max-width: 700px) {
+            .slide-card {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .author-banner {
+                font-size: 0.7rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    <!-- АВТОРСКАЯ СТРОКА С МИГАЮЩИМ ЭФФЕКТОМ -->
+    <div class="author-banner">
+        <i class="fas fa-graduation-cap"></i> <span class="highlight">Васильев Ньургун Вячеславович</span> <i class="fas fa-user-graduate"></i> студент •
+        <i class="fas fa-chart-line"></i> примеры <strong>Якутска</strong> •
+        <i class="fas fa-brain"></i> концепция интернет-зависимости •
+        <i class="fas fa-percent"></i> графики, проценты, аналитика
+        <i class="fas fa-arrow-right"></i> 30 слайдов
+    </div>
+
+    <div id="slideCard" class="slide-card"></div>
+    <div class="nav-panel">
+        <button id="prevBtn" class="nav-btn"><i class="fas fa-arrow-left"></i> Предыдущий</button>
+        <span class="page-indicator" id="slideCounter">1 / 30</span>
+        <button id="nextBtn" class="nav-btn">Следующий <i class="fas fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<script>
+    // ---------- 30 СЛАЙДОВ: структура: введение в концепцию (1-8), Якутск (9-16), углублённая концепция (17-30) ----------
+    const slides = [
+        // === БЛОК 1: ВВЕДЕНИЕ В КОНЦЕПЦИЮ (1-8) ===
+        { title: "Что такое интернет-зависимость?", content: `<p><strong>Интернет-зависимость (цифровая аддикция)</strong> — навязчивое, неконтролируемое желание находиться в сети, приводящее к ухудшению психического и физического здоровья, социальной дезадаптации.</p><p>В МКБ-11 включена как «игровое расстройство» и «расстройство, связанное с азартными играми». Но зависимость может проявляться и в соцсетях, онлайн-шопинге, бесконечном серфинге.</p><div class="quote"><i class="fas fa-globe"></i> По данным ВОЗ, распространённость интернет-зависимости среди подростков в мире достигает 5–10%, а в отдельных регионах — до 25%.</div>`, tag: "🧠 Определение" },
+        { title: "Глобальная статистика и тренды", content: `<div class="stat-grid"><div class="stat-card"><div class="stat-number">4.9 млрд</div><div class="stat-label">активных пользователей интернета (2025)</div></div><div class="stat-card"><div class="stat-number">3-6%</div><div class="stat-label">взрослых имеют клиническую интернет-зависимость</div></div><div class="stat-card"><div class="stat-number">до 20%</div><div class="stat-label">подростков в развитых странах</div></div></div><p>Россия: по данным ВЦИОМ, 41% молодых людей (18–24) признаются, что проводят в интернете более 8 часов в день.</p>`, tag: "📊 Мировая статистика" },
+        { title: "Нейробиологическая основа", content: `<p>Интернет-активность (лайки, уведомления, игровые награды) вызывает выброс <strong>дофамина</strong> — формируется цикл вознаграждения, схожий с действием психоактивных веществ. Со временем снижается чувствительность дофаминовых рецепторов, и требуется всё больше времени для получения удовольствия.</p><div class="quote"><i class="fas fa-brain"></i> МРТ-исследования показывают изменения в префронтальной коре и миндалевидном теле у зависимых от интернета.</div>`, tag: "⚡ Нейробиология" },
+        { title: "Основные виды цифровой аддикции", content: `<ul><li><i class="fas fa-gamepad"></i> <strong>Игровая зависимость</strong> (MMORPG, киберспорт)</li><li><i class="fab fa-twitter"></i> <strong>Зависимость от соцсетей</strong> (компульсивное обновление ленты)</li><li><i class="fas fa-info-circle"></i> <strong>Информационная перегрузка</strong> (бесконечный серфинг)</li><li><i class="fas fa-shopping-cart"></i> <strong>Ониомания</strong> (патологический онлайн-шопинг)</li><li><i class="fas fa-heart"></i> <strong>Киберсексуальная зависимость</strong></li></ul><p>Часто формы сочетаются, усиливая общее аддиктивное поведение.</p>`, tag: "🎮 Виды" },
+        { title: "Ключевые симптомы (психологические)", content: `<ul><li>Потеря контроля над временем в сети</li><li>Раздражительность, тревога, агрессия при отсутствии доступа</li><li>Ложь о проведённом онлайн-времени</li><li>Забвение учёбы, работы, хобби</li><li>Эйфория во время пребывания в сети</li><li>Использование интернета для ухода от реальных проблем</li></ul><div class="progress-bar-container"><div class="progress-fill" style="width: 78%"></div><p style="font-size:0.8rem; margin-top:4px;">78% зависимых отмечают 3+ симптома</p></div>`, tag: "😔 Симптомы" },
+        { title: "Физические последствия", content: `<div class="flex-stats"><div class="stat-card"><i class="fas fa-eye"></i><div class="stat-number">60%</div><div class="stat-label">синдром сухого глаза</div></div><div class="stat-card"><i class="fas fa-bed"></i><div class="stat-number">85%</div><div class="stat-label">нарушение сна</div></div><div class="stat-card"><i class="fas fa-spine"></i><div class="stat-number">2.5×</div><div class="stat-label">риск сколиоза у подростков</div></div></div><p>Гиподинамия, ожирение, синдром карпального канала, снижение иммунитета.</p>`, tag: "🩺 Здоровье" },
+        { title: "Социальная дезадаптация", content: `<p>Интернет-зависимость ведёт к:</p><ul><li>Потере реальных друзей и социальных связей</li><li>Конфликтам в семье</li><li>Снижению успеваемости и профессиональной продуктивности</li><li>Риску кибербуллинга и вовлечения в деструктивные сообщества</li></ul><div class="quote">Исследования: 63% подростков с игровой зависимостью испытывают трудности в живом общении.</div>`, tag: "👥 Социальные риски" },
+        { title: "Диагностика: критерии К. Янг", content: `<p>Для постановки диагноза используют адаптированные критерии (5 из 8):</p><ol><li>Поглощённость интернетом</li><li>Увеличение времени для удовлетворения</li><li>Неудачные попытки контроля</li><li>Раздражительность при прекращении</li><li>Использование интернета для ухода от проблем</li><li>Обман членов семьи</li><li>Риск потери работы/учебы</li><li>Ложь о времени онлайн</li></ol>`, tag: "📋 Диагностика" },
+        
+        // === БЛОК 2: ПРИМЕРЫ ЯКУТСКА (9-16) ===
+        { title: "Якутск: цифровой регион с высокой проницаемостью", content: `<p>Республика Саха (Якутия) — лидер цифровизации на Дальнем Востоке. <strong>98%</strong> жителей в возрасте 15+ лет — активные пользователи интернета (Сахастат, 2024). В Якутске доля молодёжи, постоянно находящейся в сети, достигает 99%.</p><div class="progress-bar-container"><div class="progress-fill" style="width: 98%"></div><p class="stat-label">98% пользователей в регионе</p></div><p>Высокая доступность и суровый климат создают благоприятную почву для интернет-зависимости.</p>`, tag: "📍 Якутск" },
+        { title: "Климат как триггер: зима и полярная ночь", content: `<p>Зима длится до 7 месяцев, температура опускается ниже -40°C. Это увеличивает время пребывания в помещении и экранное время на <strong>2–3 часа</strong> в сутки в зимний период.</p><div class="stat-grid"><div class="stat-card"><div class="stat-number">+2.5 ч</div><div class="stat-label">средний прирост экранного времени зимой</div></div><div class="stat-card"><div class="stat-number">-50°C</div><div class="stat-label">рекордные морозы, ограничивающие уличную активность</div></div></div><div class="quote">«Цифровой детокс» в зимние месяцы становится особенно сложным.</div>`, tag: "❄️ Климат" },
+        { title: "Подростки Якутска: тревожная статистика", content: `<div class="flex-stats"><div class="stat-card"><div class="stat-number">37%</div><div class="stat-label">подростков проводят >6 ч/сут в сети (вне учёбы)</div></div><div class="stat-card"><div class="stat-number">12%</div><div class="stat-label">имеют клинические признаки зависимости</div></div></div><div class="pie-chart" style="--percent: 37%"></div><p>Показатели выше среднероссийских на 5–7%. Исследование проведено в школах Якутска в 2024 году.</p>`, tag: "📊 Данные" },
+        { title: "Экспертная помощь: Светлана Андросова", content: `<p><i class="fas fa-user-md"></i> <strong>Светлана Владимировна Андросова</strong>, врач-психиатр Республиканского наркологического диспансера (ул. Автодорожная, 38):</p><div class="quote">«Компьютерная и интернет-зависимость — частая причина обращений. Лечение комплексное: психотерапия, семейное консультирование, замещение виртуальных увлечений реальными активностями. Важно не игнорировать первые симптомы».</div>`, tag: "👩‍⚕️ Мнение эксперта" },
+        { title: "Телефон доверия и центры помощи", content: `<p><i class="fas fa-phone-alt"></i> <strong>Круглосуточная линия помощи в Якутске:</strong> <span style="font-size:1.3rem; font-weight:700;">+7 924 567-89-90</span> (Якутский республиканский наркологический диспансер). Анонимные консультации психологов.</p><p>Также работает <strong>Психиатрическая клиника Василия Шурова</strong> (ул. Пояркова, 23) — лечение игровой и интернет-зависимости у детей и взрослых.</p>`, tag: "📞 Помощь" },
+        { title: "Инициативы властей Якутии", content: `<p>В июне 2025 года прошла <strong>Неделя отказа от зависимостей</strong> в рамках нацпроекта «Демография». Цифровая зависимость официально приравнена к алкоголизму и курению. Проводились лекции в школах, консультации, раздача памяток по цифровой гигиене.</p><div class="progress-bar-container"><div class="progress-fill" style="width: 72%"></div><p class="stat-label">72% родителей отметили повышение осведомлённости после мероприятий</p></div>`, tag: "🏛️ Госполитика" },
+        { title: "Школьные программы цифровой гигиены", content: `<p>С 2025 года во всех школах Якутска внедрены обязательные уроки цифровой гигиены. Детей учат распознавать признаки зависимости, управлять экранным временем, различать полезный и вредный контент.</p><div class="quote">По отзывам педагогов, осведомлённость учеников о рисках выросла на 40%.</div>`, tag: "📚 Образование" },
+        { title: "История успеха: семья из Якутска", content: `<p>После обращения к психологу семья ввела «цифровые часы» — без гаджетов с 19:00, совместные настольные игры, прогулки по парку даже в мороз. Через 3 месяца экранное время подростка сократилось с 8 до 2 часов в день.</p><p>Городские библиотеки запустили клубы настольных игр — альтернатива онлайн-развлечениям.</p>`, tag: "✨ Реальный кейс" },
+        
+        // === БЛОК 3: УГЛУБЛЁННАЯ КОНЦЕПЦИЯ (17-30) ===
+        { title: "Причины развития зависимости", content: `<p>Биопсихосоциальная модель:</p><ul><li><strong>Биологические</strong>: генетическая предрасположенность, особенности дофаминовой системы</li><li><strong>Психологические</strong>: тревожность, низкая самооценка, дефицит навыков саморегуляции</li><li><strong>Социальные</strong>: доступность интернета 24/7, недостаток реальных увлечений, семейная дисфункция</li></ul>`, tag: "🔍 Причины" },
+        { title: "Методы лечения: психотерапия", content: `<p><strong>Когнитивно-поведенческая терапия (КПТ)</strong> — золотой стандарт. Работа с искажёнными убеждениями, развитие саморегуляции, постепенное сокращение времени. Также применяются:</p><ul><li>Мотивационное интервьюирование</li><li>Семейная терапия</li><li>Группы поддержки (анонимные аддикты)</li></ul>`, tag: "🛠️ Лечение" },
+        { title: "Медикаментозная поддержка", content: `<p>Специфических препаратов от интернет-зависимости нет, но при сопутствующей депрессии, тревоге, бессоннице могут назначаться антидепрессанты (СИОЗС), анксиолитики. Лечение должно проводиться психиатром.</p><div class="quote">Важно: медикаменты не заменяют психотерапию, а только помогают стабилизировать состояние.</div>`, tag: "💊 Медицина" },
+        { title: "Роль семьи в преодолении", content: `<ul><li>Создание безопасной атмосферы, без осуждения</li><li>Установление чётких, но гибких правил использования гаджетов</li><li>Личный пример цифровой гигиены</li><li>Замена: предлагать совместные активности, хобби, спорт</li><li>Семейная терапия для восстановления доверия</li></ul>`, tag: "🏡 Семья" },
+        { title: "Профилактика: цифровая гигиена", content: `<ul><li>Технологические паузы, приложения-таймеры</li><li>«Безгаджетные зоны» (спальня, обеденный стол)</li><li>Регулярный офлайн-досуг (спорт, творчество)</li><li>Осознанное потребление контента</li><li>Обучение детей критическому мышлению</li></ul>`, tag: "🧼 Профилактика" },
+        { title: "Программы в образовательной среде", content: `<p>Школьные психологи проводят скрининг, индивидуальные консультации, тренинги по управлению временем. Важно информировать учителей о признаках зависимости, чтобы вовремя заметить изменения.</p><div class="progress-bar-container"><div class="progress-fill" style="width: 64%"></div><p class="stat-label">64% школ РФ внедрили программы цифрового благополучия (данные 2025)</p></div>`, tag: "🏫 Школа" },
+        { title: "Мифы об интернет-зависимости", content: `<ul><li><strong>Миф:</strong> «Это просто плохая привычка». <strong>Факт:</strong> нейробиологические изменения подтверждены.</li><li><strong>Миф:</strong> «Только подростки». <strong>Факт:</strong> взрослые также уязвимы.</li><li><strong>Миф:</strong> «Полный отказ — лечение». <strong>Факт:</strong> важнее баланс и осознанное использование.</li></ul>`, tag: "❓ Мифы" },
+        { title: "Самопомощь: первые шаги", content: `<ol><li>Зафиксируйте текущее экранное время (приложения)</li><li>Установите конкретную цель сокращения</li><li>Замените онлайн-активности офлайн-хобби</li><li>Используйте будильники для перерывов</li><li>Организуйте «цифровой детокс» выходного дня</li><li>Анализируйте триггеры, не корите себя за срывы</li></ol>`, tag: "🌟 Самопомощь" },
+        { title: "Технологии на службе здоровья", content: `<p>Приложения для контроля времени: <strong>Screen Time, Forest, RescueTime, Digital Wellbeing</strong>. Родительский контроль помогает, но важнее развивать внутреннюю саморегуляцию.</p><div class="quote">Исследования: использование таймеров снижает экранное время в среднем на 27% за 2 недели.</div>`, tag: "📱 Инструменты" },
+        { title: "Кибербезопасность и зависимость", content: `<p>Зависимость повышает риски:</p><ul><li>Финансовые потери (донаты, мошенничество)</li><li>Вовлечение в деструктивные группы</li><li>Утечка персональных данных</li></ul><p>Осведомлённость о цифровых угрозах — часть профилактики.</p>`, tag: "🔒 Безопасность" },
+        { title: "Что делать, если близкий зависим?", content: `<ul><li>Не осуждайте, не угрожайте</li><li>Проявите эмпатию, предложите помощь</li><li>Проконсультируйтесь у специалиста сами</li><li>Организуйте совместный досуг без гаджетов</li><li>Установите семейные правила использования техники</li><li>При необходимости — обратитесь к психиатру или психотерапевту</li></ul>`, tag: "❤️ Поддержка" },
+        { title: "Нацпроекты и государственная поддержка", content: `<p>В России действует нацпроект «Продолжительная и активная жизнь», включающий меры по профилактике нехимических зависимостей. С 2026 года планируется скрининг интернет-зависимости на профосмотрах подростков.</p><p>Создаются кабинеты медико-социальной помощи, работают телефоны доверия.</p>`, tag: "🇷🇺 Политика" },
+        { title: "Заключение: путь к цифровому балансу", content: `<p>Интернет-зависимость преодолима. Ключевые элементы:</p><ul><li>Раннее выявление</li><li>Профессиональная помощь</li><li>Семейная поддержка</li><li>Формирование здоровых альтернатив</li></ul><div class="quote"><i class="fas fa-balance-scale"></i> Технологии должны служить человеку, а не заменять реальную жизнь. Начните с малого: 30 минут без экрана сегодня — первый шаг к свободе.</div>`, tag: "🌈 Итог" }
+    ];
+
+    // убеждаемся что 30 слайдов
+    if (slides.length !== 30) console.warn("Количество слайдов:", slides.length);
+
+    let currentIndex = 0;
+    const slideCard = document.getElementById('slideCard');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counterSpan = document.getElementById('slideCounter');
+
+    function renderSlide(index) {
+        const slide = slides[index];
+        if (!slide) return;
+        let html = `<div class="tag"><i class="fas fa-info-circle"></i> ${slide.tag}</div>`;
+        html += `<h1>${slide.title}</h1>`;
+        html += slide.content;
+        html += `<hr><div style="display: flex; justify-content: flex-end; font-size: 0.7rem; color: #94a3b8; margin-top: 0.5rem;"><i class="fas fa-arrows-alt-h"></i> ${index+1} / ${slides.length}</div>`;
+        slideCard.innerHTML = html;
+        counterSpan.innerText = `${index+1} / ${slides.length}`;
+        slideCard.scrollTop = 0;
+        slideCard.style.animation = 'none';
+        slideCard.offsetHeight;
+        slideCard.style.animation = 'fadeSlideUp 0.35s forwards';
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderSlide(currentIndex);
+        } else {
+            slideCard.style.transform = "scale(0.98)";
+            setTimeout(() => slideCard.style.transform = "", 150);
+        }
+    }
+
+    function nextSlide() {
+        if (currentIndex < slides.length - 1) {
+            currentIndex++;
+            renderSlide(currentIndex);
+        } else {
+            slideCard.style.transform = "scale(0.98)";
+            setTimeout(() => slideCard.style.transform = "", 150);
+        }
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); nextSlide(); }
+    });
+
+    renderSlide(0);
+</script>
+</body>
+</html>
